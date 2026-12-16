@@ -136,6 +136,10 @@
       .book-number{font-size:32px}
       footer{margin-top:72px}
     }
+    /* Samma upplägg som startsidan: rubriken högre upp, mindre undertext */
+    .hero{padding-top:72px}
+    .hero-tagline{font-size:clamp(17px,2.2vw,20px)}
+    @media (max-width:600px){ .hero{padding-top:64px} }
   </style>
 </head>
 <body class="sv">
@@ -147,7 +151,6 @@
   </div>
 
   <div class="hero">
-    <p class="hero-label">Jan Tingström</p>
     <h1>
       <span data-lang-inline="sv">Kontakt</span>
       <span data-lang-inline="en">Contact</span>
