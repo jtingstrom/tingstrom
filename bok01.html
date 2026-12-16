@@ -29,7 +29,8 @@
   <meta name="twitter:title" content="Att se den som är sjuk – Jan Tingström | Bok 1">
   <meta name="twitter:description" content="Om hur du som anhörig eller vän bemöter någon med cancer. Ord som gör ont, närvaro som hjälper – skrivet inifrån cancersjukdomen.">
 
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -55,99 +56,129 @@
   }
   </script>
   <style>
-    :root {
-      --warm-dark: #2E1A0E;
-      --warm-mid: #7C4A1E;
-      --warm-orange: #E8833A;
-      --warm-gold: #F5C842;
-      --warm-cream: #FDF6EC;
-      --warm-light: #FEF9F3;
-      --text-dark: #2C1810;
-      --text-mid: #5C3D2E;
+    :root{
+      --bg:#2F4A3F; --rubrik:#F3EBDD; --text:#E6D8BF;
+      --diskret:#BFB39C; --accent:#E39B5B; --accent-hover:#F0B074;
+      --linje:rgba(243,235,221,0.15);
     }
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body { font-family: 'Lato', sans-serif; background: var(--warm-light); color: var(--text-dark); font-size: 18px; line-height: 1.8; width: 100%; max-width: 100%; overflow-x: hidden; }
-    img { max-width: 100%; height: auto; }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth; background:var(--bg)}
+    body{margin:0; background:var(--bg); color:var(--text); font-family:'Lora',Georgia,serif; font-size:19px; line-height:1.7; overflow-x:hidden}
+    img{max-width:100%; height:auto}
 
-    .lang-bar { position: fixed; top: 16px; right: 16px; z-index: 999; display: flex; gap: 6px; }
-    .lang-btn { background: rgba(253,246,236,0.95); border: 2px solid var(--warm-orange); color: var(--warm-mid); font-family: 'Lato', sans-serif; font-size: 0.75rem; font-weight: 700; letter-spacing: 2px; padding: 6px 14px; border-radius: 20px; cursor: pointer; transition: all 0.2s; text-transform: uppercase; }
-    .lang-btn.active, .lang-btn:hover { background: var(--warm-orange); color: white; border-color: var(--warm-orange); }
-    .back-btn { background: rgba(253,246,236,0.95); border: 2px solid var(--warm-mid); color: var(--warm-mid); font-family: 'Lato', sans-serif; font-size: 0.75rem; font-weight: 700; letter-spacing: 2px; padding: 6px 14px; border-radius: 20px; cursor: pointer; transition: all 0.2s; text-transform: uppercase; text-decoration: none; }
-    .back-btn:hover { background: var(--warm-mid); color: white; }
+    /* Språkväxling */
+    [data-lang]{display:none}
+    body.sv [data-lang="sv"], body.en [data-lang="en"], body.ro [data-lang="ro"]{display:block}
+    [data-lang-inline]{display:none}
+    body.sv [data-lang-inline="sv"], body.en [data-lang-inline="en"], body.ro [data-lang-inline="ro"]{display:inline}
 
-    [data-lang] { display: none; }
-    body.sv [data-lang="sv"] { display: block; }
-    body.en [data-lang="en"] { display: block; }
-    body.ro [data-lang="ro"] { display: block; }
-    [data-lang-inline] { display: none; }
-    body.sv [data-lang-inline="sv"] { display: inline; }
-    body.en [data-lang-inline="en"] { display: inline; }
-    body.ro [data-lang-inline="ro"] { display: inline; }
+    /* Översta raden: Meny + SV / EN / RO */
+    .lang-bar{position:fixed; top:0; left:50%; transform:translateX(-50%); width:100%; max-width:680px; z-index:999; display:flex; align-items:center; gap:16px; padding:16px 24px; background:var(--bg); font-size:15px; letter-spacing:1px}
+    .back-btn{margin-right:auto; color:var(--diskret); text-decoration:none; background:none; border:0; padding:0; font:inherit; letter-spacing:1px}
+    .back-btn:hover{color:var(--accent-hover)}
+    .lang-btn{background:none; border:0; padding:0; cursor:pointer; font-family:inherit; font-size:15px; letter-spacing:1px; color:var(--diskret)}
+    .lang-btn:hover{color:var(--accent-hover)}
+    .lang-btn.active{color:var(--rubrik)}
 
-    .hero { min-height: 100vh; background: linear-gradient(135deg, #2E1A0E 0%, #7C4A1E 50%, #E8833A 100%); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 60px 30px; position: relative; overflow: hidden; }
-    .hero::before { content: ''; position: absolute; width: 600px; height: 600px; border-radius: 50%; background: radial-gradient(circle, rgba(245,200,66,0.15) 0%, transparent 70%); top: -100px; right: -100px; }
-    .hero-subtitle-top { font-weight: 300; font-size: 0.9rem; letter-spacing: 4px; text-transform: uppercase; color: rgba(245,200,66,0.8); margin-bottom: 30px; animation: fadeUp 1s ease forwards 0.3s; opacity: 0; }
-    .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(2.5rem, 5vw, 4rem); color: #FDF6EC; line-height: 1.15; margin-bottom: 24px; animation: fadeUp 1s ease forwards 0.6s; opacity: 0; }
-    .hero-tagline { font-family: 'Playfair Display', serif; font-style: italic; font-size: clamp(1rem, 2vw, 1.3rem); color: rgba(253,246,236,0.75); max-width: 550px; margin-bottom: 40px; animation: fadeUp 1s ease forwards 0.9s; opacity: 0; }
-    .hero-author { font-weight: 700; font-size: 1rem; letter-spacing: 3px; text-transform: uppercase; color: var(--warm-gold); animation: fadeUp 1s ease forwards 1.2s; opacity: 0; }
-    .scroll-hint { position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%); color: rgba(253,246,236,0.4); font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase; animation: fadeUp 1s ease forwards 2s, bounce 2s ease-in-out infinite 2s; opacity: 0; }
+    /* Rubrikdel */
+    .hero{max-width:680px; margin:0 auto; padding:112px 24px 8px}
+    .hero-subtitle-top, .hero-label{margin:0 0 20px; font-size:15px; letter-spacing:2px; text-transform:uppercase; color:var(--diskret)}
+    h1, .hero h1{font-weight:500; color:var(--rubrik); font-size:clamp(40px,7vw,64px); line-height:1.1; margin:0 0 20px}
+    .hero-tagline{font-style:italic; font-size:clamp(21px,3vw,26px); line-height:1.4; color:var(--text); margin:0 0 24px}
+    .hero-author{margin:0; font-size:15px; letter-spacing:2px; text-transform:uppercase; color:var(--diskret)}
+    .scroll-hint{position:static; transform:none; margin:32px 0 0; font-size:15px; color:var(--diskret)}
+    .vag{display:block; margin:8px 0 28px}
+    .hero-link{display:inline-block; font-size:clamp(24px,4vw,34px); color:var(--accent); text-underline-offset:3px; margin-top:4px}
+    .hero-link:hover{color:var(--accent-hover)}
 
-    @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
-    @keyframes bounce { 0%, 100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(8px); } }
+    /* Text */
+    h2{font-weight:500; color:var(--rubrik); font-size:clamp(28px,5vw,38px); line-height:1.15; margin:0 0 16px}
+    h3{font-weight:500; color:var(--rubrik); font-size:24px; margin:0 0 16px}
+    p{margin:0 0 1.1em; font-weight:400}
+    p strong{color:var(--rubrik); font-weight:500}
+    em{font-style:italic; color:var(--rubrik)}
+    a{color:var(--accent); text-underline-offset:3px}
+    a:hover{color:var(--accent-hover)}
+    .section-label, .chapter-number{margin:0 0 12px; font-size:14px; letter-spacing:3px; text-transform:uppercase; color:var(--accent)}
+    .quote{margin:32px 0; padding:0; border:0; font-style:italic; font-size:24px; line-height:1.4; color:var(--rubrik)}
+    .divider{display:none}
 
-    .foreword { background: var(--warm-light); padding: 80px 30px; }
-    .foreword-inner, .advice-inner, .closing-inner { max-width: 760px; margin: 0 auto; }
-    .section-label { font-size: 0.75rem; letter-spacing: 4px; text-transform: uppercase; color: var(--warm-orange); font-weight: 700; margin-bottom: 16px; }
-    h2 { font-family: 'Playfair Display', serif; font-size: clamp(1.8rem, 4vw, 2.8rem); color: var(--warm-dark); line-height: 1.2; margin-bottom: 32px; }
-    p { color: var(--text-mid); margin-bottom: 20px; font-weight: 300; }
-    p strong { color: var(--text-dark); font-weight: 700; }
-    em { font-family: 'Playfair Display', serif; font-style: italic; color: var(--warm-mid); }
-    .divider { width: 60px; height: 3px; background: linear-gradient(90deg, var(--warm-orange), var(--warm-gold)); margin: 0 auto 60px; border-radius: 2px; }
+    /* Sektioner (böckerna) */
+    .foreword, .chapters-wrapper, .advice-section, .closing, .content{max-width:680px; margin:0 auto; padding:0 24px; background:none; text-align:left}
+    .foreword{padding-top:72px}
+    .foreword-inner, .advice-inner, .closing-inner, .collab-inner{max-width:none; margin:0}
+    .chapters-wrapper{padding-top:0; padding-bottom:0}
+    .chapter{background:none; border:0; border-radius:0; box-shadow:none; max-width:none; margin:0; padding:72px 0 0}
+    .chapter + .chapter{margin-top:72px; border-top:1px solid var(--linje)}
+    .chapter h2{margin-bottom:24px}
+    .advice-section, .closing{padding-top:72px}
+    .advice-section h2{color:var(--rubrik)}
+    .advice-grid{display:grid; grid-template-columns:1fr 1fr; gap:40px; margin-top:32px}
+    .advice-col h3{font-size:22px}
+    .do-list h3{color:var(--accent)}
+    .avoid-list h3{color:var(--diskret)}
+    .advice-item{display:flex; gap:12px; align-items:flex-start; margin-bottom:14px}
+    .dot{width:6px; height:6px; border-radius:50%; margin-top:12px; flex-shrink:0}
+    .do-list .dot{background:var(--accent)}
+    .avoid-list .dot{background:var(--diskret)}
+    .advice-item p{margin:0; font-size:17px; color:var(--text)}
+    .closing-quote{font-style:italic; font-size:clamp(24px,4vw,30px); line-height:1.4; color:var(--rubrik); margin:32px 0; max-width:none}
+    .closing-author{font-size:15px; letter-spacing:2px; text-transform:uppercase; color:var(--diskret)}
 
-    .chapter { background: transparent; border-radius: 0; padding: 48px 0 48px 28px; margin: 0 auto 16px; max-width: 760px; border-left: 2px solid rgba(232,131,58,0.35); box-shadow: none; }
-    .chapter-number { font-size: 0.75rem; letter-spacing: 4px; text-transform: uppercase; color: var(--warm-orange); font-weight: 700; margin-bottom: 8px; }
-    .chapter h2 { margin-bottom: 24px; }
-    .quote { font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.05rem; color: var(--warm-mid); border-left: 3px solid var(--warm-gold); padding-left: 20px; margin: 24px 0; }
-    .chapters-wrapper { padding: 60px 30px; }
+    /* Bokmeny (sticky) */
+    nav{position:sticky; top:52px; z-index:100; max-width:680px; margin:24px auto 0; padding:12px 24px; background:var(--bg); border-top:1px solid var(--linje); border-bottom:1px solid var(--linje); display:block}
+    nav [data-lang-inline]{flex-wrap:wrap; gap:6px 0}
+    body.sv nav [data-lang-inline="sv"], body.en nav [data-lang-inline="en"], body.ro nav [data-lang-inline="ro"]{display:flex}
+    nav a{text-decoration:none; color:var(--diskret); font-size:14px; letter-spacing:1px; padding:0 14px; border-right:1px solid rgba(243,235,221,0.3)}
+    nav a:first-child{padding-left:0}
+    nav a:last-child{border-right:0}
+    nav a:hover{color:var(--accent-hover)}
 
-    .advice-section { background: linear-gradient(135deg, #2E1A0E, #7C4A1E); padding: 80px 30px; }
-    .advice-section h2 { color: var(--warm-cream); margin-bottom: 40px; }
-    .advice-section .section-label { color: var(--warm-gold); }
-    .advice-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
-    .advice-col h3 { font-family: 'Playfair Display', serif; font-size: 1.3rem; margin-bottom: 20px; }
-    .do-list h3 { color: var(--warm-gold); }
-    .avoid-list h3 { color: #E85A3A; }
-    .advice-item { display: flex; gap: 12px; margin-bottom: 14px; align-items: flex-start; }
-    .dot { width: 8px; height: 8px; border-radius: 50%; margin-top: 9px; flex-shrink: 0; }
-    .do-list .dot { background: var(--warm-gold); }
-    .avoid-list .dot { background: #E85A3A; }
-    .advice-item p { color: rgba(253,246,236,0.85); margin: 0; font-size: 0.95rem; }
+    /* Startsidans lista med skrifter */
+    .content{padding-top:56px}
+    .books-grid{display:block; border-top:1px solid var(--linje); margin-top:32px}
+    .book-card{display:grid; grid-template-columns:72px 1fr; column-gap:24px; padding:28px 0; border:0; border-bottom:1px solid var(--linje); border-radius:0; background:none; box-shadow:none; text-decoration:none; color:var(--text)}
+    .book-number{grid-row:1 / span 3; margin:0; font-size:40px; font-weight:500; line-height:1; letter-spacing:0; text-transform:none; color:var(--accent)}
+    .book-title{margin:0 0 6px; font-size:26px; font-weight:500; line-height:1.2; color:var(--rubrik)}
+    .book-desc{margin:0 0 8px; font-size:17px; line-height:1.6; color:var(--text)}
+    .book-link{font-size:15px; letter-spacing:1px; text-transform:none; font-weight:400; color:var(--accent)}
+    .book-link::after{content:' \2192'}
+    .book-card:hover .book-title{color:var(--accent-hover)}
+    .book-card:hover .book-link{color:var(--accent-hover)}
 
-    .closing { background: var(--warm-cream); text-align: center; padding: 100px 30px; }
-    .closing h2 { margin-bottom: 30px; }
-    .closing-quote { font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.4rem; color: var(--warm-dark); line-height: 1.6; margin: 40px auto; max-width: 500px; }
-    .closing-author { font-size: 0.85rem; letter-spacing: 3px; text-transform: uppercase; color: var(--warm-orange); font-weight: 700; }
+    /* Kontaktformulär */
+    .form-card{background:none; border:0; border-radius:0; box-shadow:none; padding:0}
+    .form-group{margin-bottom:24px}
+    .form-group label{display:block; font-size:14px; letter-spacing:2px; text-transform:uppercase; color:var(--diskret); margin-bottom:8px}
+    .form-group input, .form-group textarea{width:100%; padding:14px 16px; background:rgba(243,235,221,0.06); border:1px solid rgba(243,235,221,0.25); border-radius:2px; color:var(--rubrik); font-family:inherit; font-size:18px; outline:none}
+    .form-group input::placeholder, .form-group textarea::placeholder{color:var(--diskret)}
+    .form-group input:focus, .form-group textarea:focus{border-color:var(--accent)}
+    .form-group textarea{height:160px; resize:vertical}
+    .submit-btn{background:var(--accent); color:var(--bg); border:0; border-radius:2px; padding:14px 36px; font-family:inherit; font-size:17px; font-weight:500; cursor:pointer}
+    .submit-btn:hover{background:var(--accent-hover)}
+    .form-note{font-size:15px; color:var(--diskret); margin-top:16px}
+    .success-msg{display:none; background:none; border:0; box-shadow:none; padding:0}
+    .success-msg h3{color:var(--rubrik)}
 
-    footer { background: var(--warm-dark); color: rgba(253,246,236,0.5); text-align: center; padding: 40px 30px; font-size: 0.85rem; letter-spacing: 1px; }
-    footer span { color: var(--warm-gold); }
+    /* Sidfot */
+    footer{max-width:680px; margin:120px auto 0; padding:24px 24px 48px; border-top:1px solid var(--linje); font-size:15px; color:var(--diskret); text-align:left; letter-spacing:0; background:none}
+    footer p{margin:0}
+    footer span, footer a{color:var(--diskret)}
+    footer a:hover{color:var(--accent-hover)}
+    .statcounter{display:none}
 
-    nav { position: sticky; top: 0; background: rgba(253,246,236,0.96); backdrop-filter: blur(10px); border-bottom: 2px solid var(--warm-orange); z-index: 100; padding: 16px 40px; display: flex; justify-content: center; gap: 32px; flex-wrap: wrap; }
-    nav a { text-decoration: none; color: var(--text-mid); font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase; font-weight: 700; transition: color 0.2s; }
-    nav a:hover { color: var(--warm-orange); }
-    nav div { display: flex; gap: 0; flex-wrap: wrap; justify-content: center; }
-    nav a { padding: 0 16px; border-right: 1px solid var(--warm-orange); }
-    nav a:last-child { border-right: none; }
-
-    @media (max-width: 600px) {
-      body { font-size: 16px; }
-      .chapter { padding: 32px 0 32px 20px; }
-      .foreword, .closing { padding: 60px 20px; }
-      .chapters-wrapper { padding: 40px 16px; }
-      .advice-section { padding: 60px 20px; }
-      .advice-grid { grid-template-columns: 1fr; }
-      .closing-quote { font-size: 1.2rem; }
-      .lang-bar { top: 10px; right: 10px; }
+    @media (max-width:600px){
+      body{font-size:18px}
+      .hero{padding-top:88px}
+      .foreword{padding-top:48px}
+      .chapter{padding-top:48px}
+      .chapter + .chapter{margin-top:48px}
+      .advice-section, .closing{padding-top:48px}
+      .content{padding-top:40px}
+      .advice-grid{grid-template-columns:1fr; gap:32px}
+      .book-card{grid-template-columns:44px 1fr; column-gap:16px}
+      .book-number{font-size:32px}
+      footer{margin-top:72px}
     }
   </style>
 </head>
@@ -171,6 +202,7 @@
       <span data-lang-inline="en">Truly Understand and Recognize<br>the Person Who Is Unwell</span>
       <span data-lang-inline="ro">Să-l vezi pe cel<br>care este bolnav</span>
     </h1>
+    <svg class="vag" width="180" height="24" viewBox="0 0 180 24" aria-hidden="true"><path d="M 5 12 C 35 0, 60 24, 90 12 S 145 0, 175 12" fill="none" stroke="#E39B5B" stroke-width="6" stroke-linecap="round"/></svg>
     <p class="hero-tagline">
       <span data-lang-inline="sv">Om bemötande, närvaro och det som verkligen betyder något</span>
       <span data-lang-inline="en">On being seen, being present, and what truly matters</span>

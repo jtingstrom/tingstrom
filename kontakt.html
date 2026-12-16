@@ -9,101 +9,132 @@
   <meta name="description" content="Kontakta Jan Tingström – författare till Att se den som är sjuk.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://www.tingstrom.se/kontakt">
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
   <style>
-    :root {
-      --warm-dark: #2E1A0E;
-      --warm-mid: #7C4A1E;
-      --warm-orange: #E8833A;
-      --warm-gold: #F5C842;
-      --warm-cream: #FDF6EC;
-      --warm-light: #FEF9F3;
-      --text-dark: #2C1810;
-      --text-mid: #5C3D2E;
+    :root{
+      --bg:#2F4A3F; --rubrik:#F3EBDD; --text:#E6D8BF;
+      --diskret:#BFB39C; --accent:#E39B5B; --accent-hover:#F0B074;
+      --linje:rgba(243,235,221,0.15);
     }
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body { font-family: 'Lato', sans-serif; background: var(--warm-light); color: var(--text-dark); font-size: 18px; line-height: 1.8; width: 100%; overflow-x: hidden; }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth; background:var(--bg)}
+    body{margin:0; background:var(--bg); color:var(--text); font-family:'Lora',Georgia,serif; font-size:19px; line-height:1.7; overflow-x:hidden}
+    img{max-width:100%; height:auto}
 
-    .lang-bar { position: fixed; top: 16px; right: 16px; z-index: 999; display: flex; gap: 6px; }
-    .lang-btn { background: rgba(253,246,236,0.95); border: 2px solid var(--warm-orange); color: var(--warm-mid); font-family: 'Lato', sans-serif; font-size: 0.75rem; font-weight: 700; letter-spacing: 2px; padding: 6px 14px; border-radius: 20px; cursor: pointer; transition: all 0.2s; text-transform: uppercase; }
-    .lang-btn.active, .lang-btn:hover { background: var(--warm-orange); color: white; border-color: var(--warm-orange); }
-    .back-btn { background: rgba(253,246,236,0.95); border: 2px solid var(--warm-mid); color: var(--warm-mid); font-family: 'Lato', sans-serif; font-size: 0.75rem; font-weight: 700; letter-spacing: 2px; padding: 6px 14px; border-radius: 20px; cursor: pointer; transition: all 0.2s; text-transform: uppercase; text-decoration: none; }
-    .back-btn:hover { background: var(--warm-mid); color: white; }
+    /* Språkväxling */
+    [data-lang]{display:none}
+    body.sv [data-lang="sv"], body.en [data-lang="en"], body.ro [data-lang="ro"]{display:block}
+    [data-lang-inline]{display:none}
+    body.sv [data-lang-inline="sv"], body.en [data-lang-inline="en"], body.ro [data-lang-inline="ro"]{display:inline}
 
-    [data-lang] { display: none; }
-    body.sv [data-lang="sv"] { display: block; }
-    body.en [data-lang="en"] { display: block; }
-    [data-lang-inline] { display: none; }
-    body.sv [data-lang-inline="sv"] { display: inline; }
-    body.en [data-lang-inline="en"] { display: inline; }
+    /* Översta raden: Meny + SV / EN / RO */
+    .lang-bar{position:fixed; top:0; left:50%; transform:translateX(-50%); width:100%; max-width:680px; z-index:999; display:flex; align-items:center; gap:16px; padding:16px 24px; background:var(--bg); font-size:15px; letter-spacing:1px}
+    .back-btn{margin-right:auto; color:var(--diskret); text-decoration:none; background:none; border:0; padding:0; font:inherit; letter-spacing:1px}
+    .back-btn:hover{color:var(--accent-hover)}
+    .lang-btn{background:none; border:0; padding:0; cursor:pointer; font-family:inherit; font-size:15px; letter-spacing:1px; color:var(--diskret)}
+    .lang-btn:hover{color:var(--accent-hover)}
+    .lang-btn.active{color:var(--rubrik)}
 
-    .hero { min-height: 40vh; background: linear-gradient(135deg, #2E1A0E 0%, #7C4A1E 50%, #E8833A 100%); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 60px 30px; position: relative; overflow: hidden; }
-    .hero::before { content: ''; position: absolute; width: 600px; height: 600px; border-radius: 50%; background: radial-gradient(circle, rgba(245,200,66,0.15) 0%, transparent 70%); top: -100px; right: -100px; }
-    .hero-label { font-weight: 300; font-size: 0.85rem; letter-spacing: 4px; text-transform: uppercase; color: rgba(245,200,66,0.8); margin-bottom: 20px; animation: fadeUp 1s ease forwards 0.3s; opacity: 0; }
-    .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 5vw, 4rem); color: #FDF6EC; line-height: 1.15; margin-bottom: 16px; animation: fadeUp 1s ease forwards 0.6s; opacity: 0; }
-    .hero-tagline { font-family: 'Playfair Display', serif; font-style: italic; font-size: clamp(0.95rem, 2vw, 1.2rem); color: rgba(253,246,236,0.65); max-width: 500px; animation: fadeUp 1s ease forwards 0.9s; opacity: 0; }
+    /* Rubrikdel */
+    .hero{max-width:680px; margin:0 auto; padding:112px 24px 8px}
+    .hero-subtitle-top, .hero-label{margin:0 0 20px; font-size:15px; letter-spacing:2px; text-transform:uppercase; color:var(--diskret)}
+    h1, .hero h1{font-weight:500; color:var(--rubrik); font-size:clamp(40px,7vw,64px); line-height:1.1; margin:0 0 20px}
+    .hero-tagline{font-style:italic; font-size:clamp(21px,3vw,26px); line-height:1.4; color:var(--text); margin:0 0 24px}
+    .hero-author{margin:0; font-size:15px; letter-spacing:2px; text-transform:uppercase; color:var(--diskret)}
+    .scroll-hint{position:static; transform:none; margin:32px 0 0; font-size:15px; color:var(--diskret)}
+    .vag{display:block; margin:8px 0 28px}
+    .hero-link{display:inline-block; font-size:clamp(24px,4vw,34px); color:var(--accent); text-underline-offset:3px; margin-top:4px}
+    .hero-link:hover{color:var(--accent-hover)}
 
-    @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+    /* Text */
+    h2{font-weight:500; color:var(--rubrik); font-size:clamp(28px,5vw,38px); line-height:1.15; margin:0 0 16px}
+    h3{font-weight:500; color:var(--rubrik); font-size:24px; margin:0 0 16px}
+    p{margin:0 0 1.1em; font-weight:400}
+    p strong{color:var(--rubrik); font-weight:500}
+    em{font-style:italic; color:var(--rubrik)}
+    a{color:var(--accent); text-underline-offset:3px}
+    a:hover{color:var(--accent-hover)}
+    .section-label, .chapter-number{margin:0 0 12px; font-size:14px; letter-spacing:3px; text-transform:uppercase; color:var(--accent)}
+    .quote{margin:32px 0; padding:0; border:0; font-style:italic; font-size:24px; line-height:1.4; color:var(--rubrik)}
+    .divider{display:none}
 
-    .content { max-width: 700px; margin: 0 auto; padding: 60px 30px; }
-    .section-label { font-size: 0.75rem; letter-spacing: 4px; text-transform: uppercase; color: var(--warm-orange); font-weight: 700; margin-bottom: 16px; }
-    h2 { font-family: 'Playfair Display', serif; font-size: clamp(1.6rem, 3vw, 2.4rem); color: var(--warm-dark); line-height: 1.2; margin-bottom: 32px; }
-    p { color: var(--text-mid); margin-bottom: 20px; font-weight: 300; }
+    /* Sektioner (böckerna) */
+    .foreword, .chapters-wrapper, .advice-section, .closing, .content{max-width:680px; margin:0 auto; padding:0 24px; background:none; text-align:left}
+    .foreword{padding-top:72px}
+    .foreword-inner, .advice-inner, .closing-inner, .collab-inner{max-width:none; margin:0}
+    .chapters-wrapper{padding-top:0; padding-bottom:0}
+    .chapter{background:none; border:0; border-radius:0; box-shadow:none; max-width:none; margin:0; padding:72px 0 0}
+    .chapter + .chapter{margin-top:72px; border-top:1px solid var(--linje)}
+    .chapter h2{margin-bottom:24px}
+    .advice-section, .closing{padding-top:72px}
+    .advice-section h2{color:var(--rubrik)}
+    .advice-grid{display:grid; grid-template-columns:1fr 1fr; gap:40px; margin-top:32px}
+    .advice-col h3{font-size:22px}
+    .do-list h3{color:var(--accent)}
+    .avoid-list h3{color:var(--diskret)}
+    .advice-item{display:flex; gap:12px; align-items:flex-start; margin-bottom:14px}
+    .dot{width:6px; height:6px; border-radius:50%; margin-top:12px; flex-shrink:0}
+    .do-list .dot{background:var(--accent)}
+    .avoid-list .dot{background:var(--diskret)}
+    .advice-item p{margin:0; font-size:17px; color:var(--text)}
+    .closing-quote{font-style:italic; font-size:clamp(24px,4vw,30px); line-height:1.4; color:var(--rubrik); margin:32px 0; max-width:none}
+    .closing-author{font-size:15px; letter-spacing:2px; text-transform:uppercase; color:var(--diskret)}
 
-    /* FORM */
-    .form-card { background: transparent; border-radius: 0; padding: 48px 0 48px 28px; border-left: 2px solid rgba(232,131,58,0.35); box-shadow: none; }
+    /* Bokmeny (sticky) */
+    nav{position:sticky; top:52px; z-index:100; max-width:680px; margin:24px auto 0; padding:12px 24px; background:var(--bg); border-top:1px solid var(--linje); border-bottom:1px solid var(--linje); display:block}
+    nav [data-lang-inline]{flex-wrap:wrap; gap:6px 0}
+    body.sv nav [data-lang-inline="sv"], body.en nav [data-lang-inline="en"], body.ro nav [data-lang-inline="ro"]{display:flex}
+    nav a{text-decoration:none; color:var(--diskret); font-size:14px; letter-spacing:1px; padding:0 14px; border-right:1px solid rgba(243,235,221,0.3)}
+    nav a:first-child{padding-left:0}
+    nav a:last-child{border-right:0}
+    nav a:hover{color:var(--accent-hover)}
 
-    .form-group { margin-bottom: 24px; }
-    .form-group label { display: block; font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase; font-weight: 700; color: var(--warm-mid); margin-bottom: 8px; }
-    .form-group input, .form-group textarea {
-      width: 100%;
-      padding: 14px 16px;
-      border: 2px solid rgba(124,74,30,0.2);
-      border-radius: 8px;
-      background: white;
-      font-family: 'Lato', sans-serif;
-      font-size: 1rem;
-      color: var(--text-dark);
-      transition: border-color 0.2s;
-      outline: none;
-    }
-    .form-group input:focus, .form-group textarea:focus { border-color: var(--warm-orange); }
-    .form-group textarea { height: 160px; resize: vertical; }
+    /* Startsidans lista med skrifter */
+    .content{padding-top:56px}
+    .books-grid{display:block; border-top:1px solid var(--linje); margin-top:32px}
+    .book-card{display:grid; grid-template-columns:72px 1fr; column-gap:24px; padding:28px 0; border:0; border-bottom:1px solid var(--linje); border-radius:0; background:none; box-shadow:none; text-decoration:none; color:var(--text)}
+    .book-number{grid-row:1 / span 3; margin:0; font-size:40px; font-weight:500; line-height:1; letter-spacing:0; text-transform:none; color:var(--accent)}
+    .book-title{margin:0 0 6px; font-size:26px; font-weight:500; line-height:1.2; color:var(--rubrik)}
+    .book-desc{margin:0 0 8px; font-size:17px; line-height:1.6; color:var(--text)}
+    .book-link{font-size:15px; letter-spacing:1px; text-transform:none; font-weight:400; color:var(--accent)}
+    .book-link::after{content:' \2192'}
+    .book-card:hover .book-title{color:var(--accent-hover)}
+    .book-card:hover .book-link{color:var(--accent-hover)}
 
-    .submit-btn {
-      background: var(--warm-orange);
-      color: white;
-      border: none;
-      border-radius: 8px;
-      padding: 16px 40px;
-      font-family: 'Lato', sans-serif;
-      font-size: 0.85rem;
-      font-weight: 700;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      cursor: pointer;
-      transition: background 0.2s, transform 0.1s;
-      width: 100%;
-    }
-    .submit-btn:hover { background: var(--warm-mid); }
-    .submit-btn:active { transform: scale(0.99); }
+    /* Kontaktformulär */
+    .form-card{background:none; border:0; border-radius:0; box-shadow:none; padding:0}
+    .form-group{margin-bottom:24px}
+    .form-group label{display:block; font-size:14px; letter-spacing:2px; text-transform:uppercase; color:var(--diskret); margin-bottom:8px}
+    .form-group input, .form-group textarea{width:100%; padding:14px 16px; background:rgba(243,235,221,0.06); border:1px solid rgba(243,235,221,0.25); border-radius:2px; color:var(--rubrik); font-family:inherit; font-size:18px; outline:none}
+    .form-group input::placeholder, .form-group textarea::placeholder{color:var(--diskret)}
+    .form-group input:focus, .form-group textarea:focus{border-color:var(--accent)}
+    .form-group textarea{height:160px; resize:vertical}
+    .submit-btn{background:var(--accent); color:var(--bg); border:0; border-radius:2px; padding:14px 36px; font-family:inherit; font-size:17px; font-weight:500; cursor:pointer}
+    .submit-btn:hover{background:var(--accent-hover)}
+    .form-note{font-size:15px; color:var(--diskret); margin-top:16px}
+    .success-msg{display:none; background:none; border:0; box-shadow:none; padding:0}
+    .success-msg h3{color:var(--rubrik)}
 
-    .form-note { font-size: 0.8rem; color: rgba(92,61,46,0.6); margin-top: 16px; text-align: center; }
+    /* Sidfot */
+    footer{max-width:680px; margin:120px auto 0; padding:24px 24px 48px; border-top:1px solid var(--linje); font-size:15px; color:var(--diskret); text-align:left; letter-spacing:0; background:none}
+    footer p{margin:0}
+    footer span, footer a{color:var(--diskret)}
+    footer a:hover{color:var(--accent-hover)}
+    .statcounter{display:none}
 
-    /* SUCCESS MESSAGE */
-    .success-msg { display: none; background: var(--warm-cream); border-radius: 16px; padding: 48px 40px; border-left: 4px solid #4A6741; box-shadow: 0 4px 30px rgba(46,26,14,0.06); text-align: center; }
-    .success-msg h3 { font-family: 'Playfair Display', serif; font-size: 1.8rem; color: #4A6741; margin-bottom: 16px; }
-    .success-msg p { color: var(--text-mid); }
-
-    footer { background: var(--warm-dark); color: rgba(253,246,236,0.5); text-align: center; padding: 40px 30px; font-size: 0.85rem; letter-spacing: 1px; margin-top: 0; }
-    footer span { color: var(--warm-gold); }
-
-    @media (max-width: 600px) {
-      .content { padding: 40px 20px; }
-      .form-card { padding: 32px 0 32px 20px; }
-      body { font-size: 16px; }
-      .lang-bar { top: 10px; right: 10px; }
+    @media (max-width:600px){
+      body{font-size:18px}
+      .hero{padding-top:88px}
+      .foreword{padding-top:48px}
+      .chapter{padding-top:48px}
+      .chapter + .chapter{margin-top:48px}
+      .advice-section, .closing{padding-top:48px}
+      .content{padding-top:40px}
+      .advice-grid{grid-template-columns:1fr; gap:32px}
+      .book-card{grid-template-columns:44px 1fr; column-gap:16px}
+      .book-number{font-size:32px}
+      footer{margin-top:72px}
     }
   </style>
 </head>
@@ -121,6 +152,7 @@
       <span data-lang-inline="sv">Kontakt</span>
       <span data-lang-inline="en">Contact</span>
     </h1>
+    <svg class="vag" width="180" height="24" viewBox="0 0 180 24" aria-hidden="true"><path d="M 5 12 C 35 0, 60 24, 90 12 S 145 0, 175 12" fill="none" stroke="#E39B5B" stroke-width="6" stroke-linecap="round"/></svg>
     <p class="hero-tagline">
       <span data-lang-inline="sv">Hör av dig</span>
       <span data-lang-inline="en">Get in touch</span>
