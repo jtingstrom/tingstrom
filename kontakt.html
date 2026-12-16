@@ -6,7 +6,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <title>Kontakt – Jan Tingström</title>
-  <meta name="description" content="Kontakta Jan Tingström – författare till Att se den som är sjuk.">
+  <meta name="description" content="Kontakta Jan Tingström – författare till Att se den som är sjuk. Contact the author. Contactează autorul.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://www.tingstrom.se/kontakt">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -148,17 +148,20 @@
     <a href="index.html" class="back-btn">&#8592; Meny</a>
     <button class="lang-btn active" onclick="setLang('sv')">SV</button>
     <button class="lang-btn" onclick="setLang('en')">EN</button>
+    <button class="lang-btn" onclick="setLang('ro')">RO</button>
   </div>
 
   <div class="hero">
     <h1>
       <span data-lang-inline="sv">Kontakt</span>
       <span data-lang-inline="en">Contact</span>
+      <span data-lang-inline="ro">Contact</span>
     </h1>
     <svg class="vag" width="180" height="24" viewBox="0 0 180 24" aria-hidden="true"><path d="M 5 12 C 35 0, 60 24, 90 12 S 145 0, 175 12" fill="none" stroke="#E39B5B" stroke-width="6" stroke-linecap="round"/></svg>
     <p class="hero-tagline">
       <span data-lang-inline="sv">Hör av dig</span>
       <span data-lang-inline="en">Get in touch</span>
+      <span data-lang-inline="ro">Scrie-mi</span>
     </p>
   </div>
 
@@ -238,6 +241,43 @@
       </div>
     </div>
 
+    <!-- ROMÂNĂ -->
+    <div data-lang="ro">
+      <p class="section-label">Formular de contact</p>
+      <h2>Scrie-mi</h2>
+
+      <div class="form-card" id="form-container-ro">
+        <form action="https://formspree.io/f/mykbzywa" method="POST" onsubmit="handleSubmit(event, 'ro')">
+          <input type="hidden" name="_language" value="ro">
+          <!-- Protecție anti-spam -->
+          <input type="text" name="_gotcha" style="display:none">
+
+          <div class="form-group">
+            <label for="name-ro">Nume</label>
+            <input type="text" id="name-ro" name="name" placeholder="Numele tău" required>
+          </div>
+          <div class="form-group">
+            <label for="email-ro">E-mail</label>
+            <input type="email" id="email-ro" name="email" placeholder="adresa@email.com" required>
+          </div>
+          <div class="form-group">
+            <label for="phone-ro">Telefon</label>
+            <input type="tel" id="phone-ro" name="phone" placeholder="+46 70 000 00 00">
+          </div>
+          <div class="form-group">
+            <label for="message-ro">Mesaj</label>
+            <textarea id="message-ro" name="message" placeholder="Scrie mesajul tău aici..." required></textarea>
+          </div>
+          <button type="submit" class="submit-btn">Trimite mesajul</button>
+          <p class="form-note">Protejat de Formspree. Datele tale nu sunt partajate cu terți.</p>
+        </form>
+      </div>
+      <div class="success-msg" id="success-ro">
+        <h3>Mulțumesc!</h3>
+        <p>Mesajul tău a fost trimis. Îți voi răspunde cât de repede pot.</p>
+      </div>
+    </div>
+
   </div>
 
   <footer>
@@ -268,10 +308,10 @@
           document.getElementById('form-container-' + lang).style.display = 'none';
           document.getElementById('success-' + lang).style.display = 'block';
         } else {
-          alert(lang === 'sv' ? 'Något gick fel. Försök igen.' : 'Something went wrong. Please try again.');
+          alert(lang === 'sv' ? 'Något gick fel. Försök igen.' : lang === 'ro' ? 'Ceva nu a funcționat. Te rog încearcă din nou.' : 'Something went wrong. Please try again.');
         }
       }).catch(function() {
-        alert(lang === 'sv' ? 'Något gick fel. Försök igen.' : 'Something went wrong. Please try again.');
+        alert(lang === 'sv' ? 'Något gick fel. Försök igen.' : lang === 'ro' ? 'Ceva nu a funcționat. Te rog încearcă din nou.' : 'Something went wrong. Please try again.');
       });
     }
   </script>
