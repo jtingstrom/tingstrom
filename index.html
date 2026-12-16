@@ -171,6 +171,11 @@
       .book-number{font-size:32px}
       footer{margin-top:72px}
     }
+    /* Startsidan: språkval till höger, rubriken högre upp, mindre undertext */
+    .lang-bar{justify-content:flex-end}
+    .hero{padding-top:72px}
+    .hero-tagline{font-size:clamp(17px,2.2vw,20px); margin:0}
+    @media (max-width:600px){ .hero{padding-top:64px} }
   </style>
 </head>
 <body class="sv">
@@ -182,7 +187,6 @@
   </div>
 
   <div class="hero">
-    <p class="hero-label">Jan Tingström</p>
     <h1><span data-lang-inline="sv">Att leva med cancer</span><span data-lang-inline="en">Living with Cancer</span>
       <span data-lang-inline="ro">Viața cu Cancer</span></h1>
     <svg class="vag" width="180" height="24" viewBox="0 0 180 24" aria-hidden="true"><path d="M 5 12 C 35 0, 60 24, 90 12 S 145 0, 175 12" fill="none" stroke="#E39B5B" stroke-width="6" stroke-linecap="round"/></svg>
@@ -255,7 +259,7 @@
   </div>
 
   <footer>
-    <p>&#169; Jan Tingström &nbsp;&#183;&nbsp; <span>www.tingstrom.se</span> &nbsp;&#183;&nbsp; <a href="kontakt.html" "><span data-lang-inline="sv">Kontakt</span><span data-lang-inline="en">Contact</span><span data-lang-inline="ro">Contact</span></a></p>
+    <p>&#169; Jan Tingström &nbsp;&#183;&nbsp; <span>www.tingstrom.se</span> &nbsp;&#183;&nbsp; <a href="kontakt.html"><span data-lang-inline="sv">Kontakt</span><span data-lang-inline="en">Contact</span><span data-lang-inline="ro">Contact</span></a></p>
   </footer>
 
   <script>
