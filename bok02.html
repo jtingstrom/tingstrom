@@ -45,9 +45,10 @@
   <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
   <style>
     :root{
-      --bg:#2F4A3F; --rubrik:#F3EBDD; --text:#E6D8BF;
-      --diskret:#BFB39C; --accent:#E39B5B; --accent-hover:#F0B074;
-      --linje:rgba(243,235,221,0.15);
+      --bg:#F4EDE3; --rubrik:#2A2522; --text:#4A403A;
+      --diskret:#6E6359; --accent:#A84E2C; --accent-hover:#8A3F22;
+      --terra:#C2603A;
+      --linje:rgba(42,37,34,0.15);
     }
     *{box-sizing:border-box}
     html{scroll-behavior:smooth; background:var(--bg)}
@@ -117,7 +118,7 @@
     nav{position:sticky; top:52px; z-index:100; max-width:680px; margin:24px auto 0; padding:12px 24px; background:var(--bg); border-top:1px solid var(--linje); border-bottom:1px solid var(--linje); display:block}
     nav [data-lang-inline]{flex-wrap:wrap; gap:6px 0}
     body.sv nav [data-lang-inline="sv"], body.en nav [data-lang-inline="en"], body.ro nav [data-lang-inline="ro"]{display:flex}
-    nav a{text-decoration:none; color:var(--diskret); font-size:14px; letter-spacing:1px; padding:0 14px; border-right:1px solid rgba(243,235,221,0.3)}
+    nav a{text-decoration:none; color:var(--diskret); font-size:14px; letter-spacing:1px; padding:0 14px; border-right:1px solid rgba(42,37,34,0.25)}
     nav a:first-child{padding-left:0}
     nav a:last-child{border-right:0}
     nav a:hover{color:var(--accent-hover)}
@@ -126,7 +127,7 @@
     .content{padding-top:56px}
     .books-grid{display:block; border-top:1px solid var(--linje); margin-top:32px}
     .book-card{display:grid; grid-template-columns:72px 1fr; column-gap:24px; padding:28px 0; border:0; border-bottom:1px solid var(--linje); border-radius:0; background:none; box-shadow:none; text-decoration:none; color:var(--text)}
-    .book-number{grid-row:1 / span 3; margin:0; font-size:40px; font-weight:500; line-height:1; letter-spacing:0; text-transform:none; color:var(--accent)}
+    .book-number{grid-row:1 / span 3; margin:0; font-size:40px; font-weight:500; line-height:1; letter-spacing:0; text-transform:none; color:var(--terra)}
     .book-title{margin:0 0 6px; font-size:26px; font-weight:500; line-height:1.2; color:var(--rubrik)}
     .book-desc{margin:0 0 8px; font-size:17px; line-height:1.6; color:var(--text)}
     .book-link{font-size:15px; letter-spacing:1px; text-transform:none; font-weight:400; color:var(--accent)}
@@ -138,11 +139,11 @@
     .form-card{background:none; border:0; border-radius:0; box-shadow:none; padding:0}
     .form-group{margin-bottom:24px}
     .form-group label{display:block; font-size:14px; letter-spacing:2px; text-transform:uppercase; color:var(--diskret); margin-bottom:8px}
-    .form-group input, .form-group textarea{width:100%; padding:14px 16px; background:rgba(243,235,221,0.06); border:1px solid rgba(243,235,221,0.25); border-radius:2px; color:var(--rubrik); font-family:inherit; font-size:18px; outline:none}
+    .form-group input, .form-group textarea{width:100%; padding:14px 16px; background:rgba(42,37,34,0.04); border:1px solid rgba(42,37,34,0.25); border-radius:2px; color:var(--rubrik); font-family:inherit; font-size:18px; outline:none}
     .form-group input::placeholder, .form-group textarea::placeholder{color:var(--diskret)}
     .form-group input:focus, .form-group textarea:focus{border-color:var(--accent)}
     .form-group textarea{height:160px; resize:vertical}
-    .submit-btn{background:var(--accent); color:var(--bg); border:0; border-radius:2px; padding:14px 36px; font-family:inherit; font-size:17px; font-weight:500; cursor:pointer}
+    .submit-btn{background:var(--accent); color:#F4EDE3; border:0; border-radius:2px; padding:14px 36px; font-family:inherit; font-size:17px; font-weight:500; cursor:pointer}
     .submit-btn:hover{background:var(--accent-hover)}
     .form-note{font-size:15px; color:var(--diskret); margin-top:16px}
     .success-msg{display:none; background:none; border:0; box-shadow:none; padding:0}
@@ -194,7 +195,7 @@
       <span data-lang-inline="en">The Journey</span>
       <span data-lang-inline="ro">Călătoria</span>
     </h1>
-    <svg class="vag" width="180" height="24" viewBox="0 0 180 24" aria-hidden="true"><path d="M 5 12 C 35 0, 60 24, 90 12 S 145 0, 175 12" fill="none" stroke="#E39B5B" stroke-width="6" stroke-linecap="round"/></svg>
+    <svg class="vag" width="180" height="24" viewBox="0 0 180 24" aria-hidden="true"><path d="M 5 12 C 35 0, 60 24, 90 12 S 145 0, 175 12" fill="none" stroke="#C2603A" stroke-width="6" stroke-linecap="round"/></svg>
     <p class="hero-tagline">
       <span data-lang-inline="sv">Från diagnos och genom det första året</span>
       <span data-lang-inline="en">From diagnosis through the first year</span>
